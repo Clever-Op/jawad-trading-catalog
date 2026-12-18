@@ -1523,6 +1523,7 @@
     flex-wrap: wrap;
   }
 
+  .btn-about-nav{display:inline-flex;align-items:center;gap:6px;padding:8px 15px;border-radius:999px;border:1px solid rgba(182,132,56,.35);background:var(--gold-bg);color:var(--navy);font-size:.92rem;font-weight:800;cursor:pointer;transition:background .18s,transform .18s}.btn-about-nav:hover{background:#f3e4c7;transform:translateY(-1px)}.btn-video-hero{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 26px;border-radius:999px;border:1.5px solid var(--gold);background:var(--gold-bg);color:var(--navy);font-size:1rem;font-weight:800;cursor:pointer;transition:background .2s,transform .22s var(--ease-lux)}.btn-video-hero:hover{background:#f2e2c2;transform:translateY(-2px)}.collage-play-btn{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:4;width:74px;height:74px;border-radius:50%;border:2px solid rgba(255,255,255,.92);background:rgba(16,33,56,.72);backdrop-filter:blur(8px);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 18px 40px rgba(0,0,0,.38);transition:transform .25s var(--ease-lux),background .25s}.collage-play-btn:hover{transform:translate(-50%,-50%) scale(1.08);background:rgba(16,33,56,.92)}.collage-play-btn svg{width:30px;height:30px;margin-right:4px}.video-overlay{position:fixed;inset:0;z-index:110;background:rgba(10,18,30,.88);backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;padding:20px}.video-overlay.open{display:flex}.video-modal{width:100%;max-width:920px;background:#0d1828;border:1.5px solid rgba(231,201,143,.55);border-radius:26px;overflow:hidden;box-shadow:0 32px 90px rgba(0,0,0,.65)}.video-modal-head{display:flex;align-items:center;justify-content:space-between;padding:15px 22px;border-bottom:1px solid rgba(255,255,255,.12);color:#fff}.video-modal-head b{font-size:1.12rem;display:block;line-height:1.2}.video-modal-head span{font-size:.82rem;color:var(--gold-light);font-weight:700}.video-modal-close{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}.video-modal-close:hover{background:rgba(255,255,255,.2)}.video-stage{position:relative;width:100%;background:#000;max-height:76vh;display:flex;align-items:center;justify-content:center}.video-stage video{width:100%;max-height:76vh;display:block;outline:none}
   .footer-brand { display: flex; align-items: center; gap: 14px; }
   .footer-brand p { margin: 2px 0 0; font-size: 0.94rem; color: rgba(243, 237, 226, 0.78); }
 
@@ -1683,6 +1684,7 @@
       <a href="#bundles">الباقات</a>
       <a href="#catalog">الكتالوج</a>
       <a href="#process">طريقة الطلب</a>
+      <button class="btn-about-nav" id="navAboutBtn" type="button"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>تعرّف علينا</span></button>
     </nav>
 
     <div class="header-right">
@@ -1717,6 +1719,7 @@
           <span>استكشف الكتالوج</span>
           <svg class="icon icon-sm"><use href="#i-arrow-down"/></svg>
         </a>
+        <button class="btn-video-hero" id="heroAboutBtn" type="button"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>تعرّف علينا</span></button>
         <button class="btn-lux-ghost" id="heroOrderBtn" type="button">
           <svg class="icon" style="color:var(--wa);"><use href="#i-wa"/></svg>
           <span>تسعيرة جملة: 81612049</span>
@@ -1745,6 +1748,7 @@
       </div>
       <div class="collage-card collage-main">
         <img src="./content/web/CG-P1-season.jpg" alt="City Glass Premium">
+        <button class="collage-play-btn" id="collagePlayBtn" type="button" aria-label="شاهد فيديو تعرّف علينا"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg></button>
         <div class="collage-caption">
           <div>
             <span class="cap-en">CITY GLASS PREMIUM</span>
@@ -2062,6 +2066,15 @@
 <!-- Lightbox -->
 <div class="lightbox" id="lightbox" aria-hidden="true">
   <img id="lightboxImg" src="" alt="">
+</div>
+<div class="video-overlay" id="videoOverlay" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle">
+  <div class="video-modal">
+    <div class="video-modal-head">
+      <div><b id="videoModalTitle">تعرّف على جواد ترايدينغ — Jawad Trading</b><span>City Glass Premium · خزائن الفخامة · الجملة 81612049</span></div>
+      <button class="video-modal-close" id="closeVideoBtn" type="button" aria-label="إغلاق الفيديو"><svg class="icon"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="video-stage"><video id="aboutVideo" controls playsinline preload="none" poster="./content/web/CG-P1-season.jpg"><source src="./edit-jawad%20trading.mp4" type="video/mp4">المتصفح لا يدعم تشغيل الفيديو.</video></div>
+  </div>
 </div>
 
 <script>
@@ -2626,6 +2639,14 @@ document.getElementById("copyAndCallBtn").addEventListener("click", async () => 
 document.getElementById("lightbox").addEventListener("click", () => {
   document.getElementById("lightbox").classList.remove("open");
 });
+const videoOverlay = document.getElementById("videoOverlay");
+const aboutVideo = document.getElementById("aboutVideo");
+function openAboutVideo() { videoOverlay.classList.add("open"); aboutVideo.play().catch(() => {}); }
+function closeAboutVideo() { aboutVideo.pause(); videoOverlay.classList.remove("open"); }
+["navAboutBtn","heroAboutBtn","collagePlayBtn"].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener("click", openAboutVideo); });
+document.getElementById("closeVideoBtn").addEventListener("click", closeAboutVideo);
+videoOverlay.addEventListener("click", e => { if (e.target === videoOverlay) closeAboutVideo(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && videoOverlay.classList.contains("open")) closeAboutVideo(); });
 
 renderGrid();
 renderOrderBar();
