@@ -1527,15 +1527,27 @@
   .footer-brand p { margin: 2px 0 0; font-size: 0.94rem; color: rgba(243, 237, 226, 0.78); }
 
   .socials { display: flex; gap: 10px; flex-wrap: wrap; }
-  .socials span {
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    background: rgba(255, 255, 255, 0.06);
-    padding: 7px 14px;
+  .socials a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.07);
+    padding: 8px 16px;
     border-radius: 999px;
-    font-size: 0.88rem;
+    font-size: 0.9rem;
     font-weight: 700;
     color: #f8f4ed;
+    text-decoration: none;
+    transition: background 0.2s, border-color 0.2s, transform 0.2s;
   }
+  .socials a:hover {
+    background: rgba(231, 201, 143, 0.18);
+    border-color: var(--gold-light);
+    color: #fff;
+    transform: translateY(-2px);
+  }
+  .socials a svg { width: 18px; height: 18px; flex-shrink: 0; }
 
   .toast {
     position: fixed;
@@ -1952,9 +1964,18 @@
     </div>
 
     <div class="socials">
-      <span class="en-font">Instagram: @jawadtrading2025</span>
-      <span class="en-font">Facebook: jawadtrading.25</span>
-      <span class="en-font">TikTok: @jawadtrading</span>
+      <a class="en-font" href="https://www.instagram.com/jawadtrading2025" target="_blank" rel="noopener noreferrer" aria-label="Instagram jawadtrading2025">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        <span>@jawadtrading2025</span>
+      </a>
+      <a class="en-font" href="https://www.facebook.com/jawadtrading.25" target="_blank" rel="noopener noreferrer" aria-label="Facebook jawadtrading.25">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+        <span>jawadtrading.25</span>
+      </a>
+      <a class="en-font" href="https://www.tiktok.com/@jawadtrading" target="_blank" rel="noopener noreferrer" aria-label="TikTok jawadtrading">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.7a8.16 8.16 0 0 0 4.76 1.52v-3.4a4.85 4.85 0 0 1-1-.13z"/></svg>
+        <span>@jawadtrading</span>
+      </a>
     </div>
   </div>
 </footer>
